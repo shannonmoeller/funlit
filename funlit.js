@@ -91,7 +91,9 @@ export class FunlitElement extends HTMLElement {
     this.dispatchEvent(new CustomEvent('adopt'));
   }
 
-  connectedCallback() {
+  async connectedCallback() {
+    await Promise.resolve();
+
     if (!this.isConnected) return;
 
     if (!this.#isInitialized) {
@@ -105,7 +107,9 @@ export class FunlitElement extends HTMLElement {
     this.dispatchEvent(new CustomEvent('connect'));
   }
 
-  disconnectedCallback() {
+  async disconnectedCallback() {
+    await Promise.resolve();
+
     if (this.isConnected) return;
 
     this.dispatchEvent(new CustomEvent('disconnect'));

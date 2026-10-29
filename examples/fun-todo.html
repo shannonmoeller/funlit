@@ -1,0 +1,62 @@
+<script type="module">
+  import { define, attr, html, prop, val } from 'funlit';
+
+  define('todo-list', (host) => {
+    const todos = val(host, [
+      { id: 1, title: 'buy milk' },
+      { id: 2, title: 'take out trash' },
+    ]);
+
+    return () => html`
+      ${todos.value.map((item) => html`
+        <todo-item .item=${item} />
+      `)}
+    `;
+  });
+
+  define('todo-item', (host) => {
+    const item = prop(host, 'item', null);
+
+    function handleToggle(event) {
+      console.log('toggle', event);
+    }
+
+    function handleUp(event) {
+      console.log('up', event);
+    }
+
+    function handleDown(event) {
+      console.log('down', event);
+    }
+
+    function handleRemove(event) {
+      console.log('remove', event);
+    }
+
+    host.addEventListener('connect', (event) => {
+      console.log('connect', event);
+    });
+
+    host.addEventListener('disconnect', (event) => {
+      console.log('disconnect', event);
+    });
+
+    return () => html`
+      <label><input type="checkbox" @click=${handleToggle} /> ${item.value.title}</label>
+      <button type="button" @click=${handleUp}>up</button>
+      <button type="button" @click=${handleDown}>down</button>
+      <button type="button" @click=${handleRemove}>remove</button>
+    `;
+  });
+</script>
+
+<style>
+  todo-list {
+    display: block;
+  }
+  todo-item {
+    display: block;
+  }
+</style>
+
+<todo-list></todo-list>
