@@ -253,10 +253,18 @@ define('my-counter', (host) => {
 
 ```js
 define('my-element', (host) => {
-  host.addEventListener('adopt', () => { /* ... */ });
-  host.addEventListener('connect', () => { /* ... */ });
-  host.addEventListener('disconnect', () => { /* ... */ });
-  host.addEventListener('update', () => { /* ... */ });
+  host.addEventListener('adopt', () => {
+    /* ... */
+  });
+  host.addEventListener('connect', () => {
+    /* ... */
+  });
+  host.addEventListener('disconnect', () => {
+    /* ... */
+  });
+  host.addEventListener('update', () => {
+    /* ... */
+  });
 });
 ```
 
@@ -317,7 +325,9 @@ export const FunTypesElement = define<{
   // could be a bigint later
   const big = val<bigint | undefined>(host);
 
-  host.doSomething = () => { /* ... */ };
+  host.doSomething = () => {
+    /* ... */
+  };
 
   console.log(foo.value); // number
   console.log(bar.value); // string
@@ -353,6 +363,6 @@ console.log(a.doSomething); // function
 console.log(b.update); // function
 ```
 
-----
+---
 
 MIT © [Shannon Moeller](http://shannonmoeller.com)

@@ -125,12 +125,7 @@
             @input=${handlePreInput}
             ${ref(editor)}
           ></pre>
-          <iframe
-            sandbox="allow-scripts"
-            srcdoc=""
-            title="preview"
-            ${ref(preview)}
-          ></iframe>
+          <iframe sandbox="allow-scripts" srcdoc="" title="preview" ${ref(preview)}></iframe>
         `;
       });
     </script>
@@ -140,11 +135,7 @@
 
       body {
         background-attachment: fixed;
-        background-image: radial-gradient(
-          circle at 100% 0%,
-          var(--color-backgroundBlob),
-          transparent
-        );
+        background-image: radial-gradient(circle at 100% 0%, var(--color-backgroundBlob), transparent);
       }
 
       .app {
@@ -239,6 +230,7 @@
           by default for all your progressive&#8209;enhancement needs.
         </p>
         <fun-example src="./examples/fun-stepper.html"></fun-example>
+        <fun-example src="./examples/fun-stepper2.html"></fun-example>
         <fun-example src="./examples/fun-timer.html"></fun-example>
         <fun-example src="./examples/fun-shadow.html"></fun-example>
       </main>

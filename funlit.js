@@ -13,7 +13,9 @@ export {
   nothing,
   defineElement as define,
   defineAttribute as attr,
+  defineAttribute2 as attr2,
   defineProperty as prop,
+  defineProperty2 as prop2,
   defineValue as val,
   createElement as element,
 };
@@ -160,18 +162,10 @@ export function defineAttribute(host, key, value, options = {}) {
     return refCache.get(host).get(key);
   }
 
-  const {
-    attribute = hyphenify(key),
-    boolean = false,
-    parse = String,
-  } = options;
+  const { attribute = hyphenify(key), boolean = false, parse = String } = options;
 
   new MutationObserver(() => {
-    host[key] = unsafeCast(
-      boolean
-        ? host.hasAttribute(attribute)
-        : parse(host.getAttribute(attribute) ?? ''),
-    );
+    host[key] = unsafeCast(boolean ? host.hasAttribute(attribute) : parse(host.getAttribute(attribute) ?? ''));
   }).observe(host, {
     attributeFilter: [attribute],
   });
@@ -179,12 +173,43 @@ export function defineAttribute(host, key, value, options = {}) {
   if (key in host) {
     value = host[key];
   } else if (host.hasAttribute(attribute)) {
-    value = unsafeCast(
-      boolean ? true : parse(host.getAttribute(attribute) ?? ''),
-    );
+    value = unsafeCast(boolean ? true : parse(host.getAttribute(attribute) ?? ''));
   }
 
   return createProperty(host, key, value, options);
+}
+/**
+ * @template {Exclude<keyof T, symbol | number>} K
+ * @template {object} T
+ * @param {FunlitElementInstance<T>} host
+ * @param {K} key
+ * @param {T[K]} value
+ * @param {object} [options]
+ * @param {string} [options.attribute]
+ * @param {boolean} [options.boolean]
+ * @param {(value: string) => T[K]} [options.parse]
+ * @returns {asserts host is FunlitElementInstance<T> & { [P in K]: T[K] }}
+ */
+export function defineAttribute2(host, key, value, options = {}) {
+  if (refCache.get(host).has(key)) {
+    return refCache.get(host).get(key);
+  }
+
+  const { attribute = hyphenify(key), boolean = false, parse = String } = options;
+
+  new MutationObserver(() => {
+    host[key] = unsafeCast(boolean ? host.hasAttribute(attribute) : parse(host.getAttribute(attribute) ?? ''));
+  }).observe(host, {
+    attributeFilter: [attribute],
+  });
+
+  if (key in host) {
+    value = host[key];
+  } else if (host.hasAttribute(attribute)) {
+    value = unsafeCast(boolean ? true : parse(host.getAttribute(attribute) ?? ''));
+  }
+
+  createProperty2(host, key, value);
 }
 
 /**
@@ -207,6 +232,26 @@ export function defineProperty(host, key, value, options = {}) {
   }
 
   return createProperty(host, key, value, options);
+}
+
+/**
+ * @template {Exclude<keyof T, symbol | number>} K
+ * @template {object} T
+ * @param {FunlitElementInstance<T>} host
+ * @param {K} key
+ * @param {T[K]} value
+ * @returns {asserts host is FunlitElementInstance<T> & { [P in K]: T[K] }}
+ */
+export function defineProperty2(host, key, value) {
+  if (refCache.get(host).has(key)) {
+    return refCache.get(host).get(key);
+  }
+
+  if (key in host) {
+    value = host[key];
+  }
+
+  createProperty2(host, key, value);
 }
 
 /**
@@ -269,6 +314,30 @@ export function createProperty(host, key, value, options = {}) {
   refCache.get(host).set(key, ref);
 
   return ref;
+}
+
+/**
+ * @template {Exclude<keyof T, symbol | number>} K
+ * @template {object} T
+ * @param {FunlitElementInstance<T>} host
+ * @param {K} key
+ * @param {T[K]} value
+ * @returns {asserts host is FunlitElementInstance<T> & { [P in K]: T[K] }}
+ */
+export function createProperty2(host, key, value) {
+  Object.defineProperty(host, key, {
+    configurable: false,
+    enumerable: true,
+    get value() {
+      return value;
+    },
+    set value(next) {
+      if (next === value) return;
+
+      value = next;
+      host.update();
+    },
+  });
 }
 
 /**

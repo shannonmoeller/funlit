@@ -18,22 +18,10 @@
 
 :root {
   color-scheme: light dark;
-  --color-backgroundAccent: color-mix(
-    in oklab,
-    var(--color-accent) 15%,
-    transparent
-  );
-  --color-backgroundBlob: color-mix(
-    in oklab,
-    var(--color-accent) 10%,
-    transparent
-  );
+  --color-backgroundAccent: color-mix(in oklab, var(--color-accent) 15%, transparent);
+  --color-backgroundBlob: color-mix(in oklab, var(--color-accent) 10%, transparent);
   --color-border: hsl(0 0% 50% / 20%);
-  --color-foregroundAccent: color-mix(
-    in oklab,
-    var(--color-accent) 70%,
-    var(--color-foreground)
-  );
+  --color-foregroundAccent: color-mix(in oklab, var(--color-accent) 70%, var(--color-foreground));
   --font-familyBody: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
   --font-familyMono: 'Noto Sans Mono', ui-monospace, monospace;
   --font-body: 300 1rem / 1.5 var(--font-familyBody);

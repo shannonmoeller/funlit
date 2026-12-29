@@ -1,0 +1,41 @@
+<script type="module">
+  import { define, attr2, html } from 'funlit';
+
+  define('fun-stepper', (host) => {
+    attr2(host, 'count', 0, { parse: Number });
+
+    function decrement() {
+      host.count--;
+    }
+
+    function increment() {
+      host.count++;
+    }
+
+    return () => html`
+      ${host.count}
+      <button @click=${decrement}>-</button>
+      <button @click=${increment}>+</button>
+    `;
+  });
+</script>
+
+<style>
+  fun-stepper {
+    display: grid;
+    align-items: baseline;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1ch;
+    margin-block: 1rem;
+  }
+</style>
+
+<fun-stepper></fun-stepper>
+
+<fun-stepper count="10"></fun-stepper>
+
+<script type="module">
+  const stepper = document.createElement('fun-stepper');
+  stepper.count = 20;
+  document.body.append(stepper);
+</script>
