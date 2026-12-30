@@ -74,8 +74,6 @@ Alias: `defineElement`
 
 - `tagName` `{string}` Custom-element tag name to register.
 - `init` `{(FunlitElement) => () => TemplateResult}` An initialization function that receives a host element instance, implements core features, and optionally returns a renderer function.
-- `options` `{object}` (default: `{}`)
-  - `formAssociated` `{boolean}` (default: `false`) Whether the element should participate in forms.
 
 Returns: `{CustomFunlitConstructor}`
 
@@ -115,6 +113,12 @@ const counter = document.createElement('my-counter'); // does not fire `init`
 conuter.count = 10;
 document.body.append(counter); // fires `init`
 ```
+
+### defineForm(tagName, init)
+
+Alias: `defineFormElement`
+
+Same as `define()` above, but enables form association and form lifecycle callbacks.
 
 ### attr(host, key[, value[, options]])
 
@@ -221,10 +225,10 @@ define('my-element', (host) => {
 
 ### Form-lifecycle callbacks
 
-Native form lifecycle callbacks are emitted as non-bubbling `formassociate`, `formreset`, `formdisable`, `formenable`, and `formstaterestore` events.
+When defined with `defineForm`, native form lifecycle callbacks are also emitted as non-bubbling `formassociate`, `formreset`, `formdisable`, `formenable`, and `formstaterestore` events.
 
 ```js
-define('my-element', (host) => {
+defineForm('my-element', (host) => {
   host.addEventListener('formassociate', () => {
     /* ... */
   });

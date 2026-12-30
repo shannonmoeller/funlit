@@ -7,7 +7,15 @@
 
 import { html, svg, nothing, render } from 'lit-html';
 
-export { html, svg, nothing, defineElement as define, defineAttribute as attr, defineProperty as prop };
+export {
+  html,
+  svg,
+  nothing,
+  defineElement as define,
+  defineFormElement as defineForm,
+  defineAttribute as attr,
+  defineProperty as prop,
+};
 
 /**
  * @import { TemplateResult } from 'lit-html'
@@ -127,12 +135,10 @@ export class FunlitFormElement extends FunlitElement {
 /**
  * @param {string} tagName
  * @param {Init} init
- * @param {{ formAssociated?: boolean }} options
+ * @returns {{ new(): FunlitElement }}
  */
 export function defineElement(tagName, init, options = {}) {
-  const Base = options.formAssociated ? FunlitFormElement : FunlitElement;
-
-  class CustomFunlitElement extends Base {
+  class CustomFunlitElement extends FunlitElement {
     constructor() {
       super(/** @type {Init} */ (init));
     }
@@ -145,6 +151,27 @@ export function defineElement(tagName, init, options = {}) {
   customElements.define(tagName, CustomFunlitElement);
 
   return CustomFunlitElement;
+}
+
+/**
+ * @param {string} tagName
+ * @param {Init} init
+ * @returns {{ new(): FunlitFormElement }}
+ */
+export function defineFormElement(tagName, init, options = {}) {
+  class CustomFunlitFormElement extends FunlitFormElement {
+    constructor() {
+      super(/** @type {Init} */ (init));
+    }
+  }
+
+  Object.defineProperty(CustomFunlitFormElement, 'name', {
+    value: tagName,
+  });
+
+  customElements.define(tagName, CustomFunlitFormElement);
+
+  return CustomFunlitFormElement;
 }
 
 /**
