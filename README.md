@@ -1,6 +1,6 @@
 # 🪵 FunLit
 
-Function [Lit](https://lit.dev/docs/libraries/standalone-templates/) elements with reactive attributes, properties, and state. Light DOM by default for all your progressive-enhancement needs.
+Function [Lit](https://lit.dev/docs/libraries/standalone-templates/) elements with reactive attributes and properties. Light DOM by default for all your progressive-enhancement needs.
 
 [Live demo](https://shannonmoeller.github.io/funlit).
 
@@ -33,19 +33,19 @@ Browsers:
   import { define, attr, html } from 'funlit';
 
   define('my-stepper', (host) => {
-    const count = attr(host, 'count', 0, { parse: Number });
+    attr(host, 'count', 0);
 
     function decrement() {
-      count.value--;
+      host.count--;
     }
 
     function increment() {
-      count.value++;
+      host.count++;
     }
 
     return () => html`
       <button @click=${decrement}>-</button>
-      ${count}
+      ${host.count}
       <button @click=${increment}>+</button>
     `;
   });
