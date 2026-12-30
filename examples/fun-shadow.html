@@ -13,19 +13,16 @@
 
   define('fun-counter', (host) => {
     host.attachShadow({ mode: 'open' });
-
     adoptStyles(host.shadowRoot, [styles]);
 
-    const count = attr(host, 'count', 0, {
-      parse: Number,
-    });
+    attr(host, 'count', 0);
 
     function increment() {
-      count.value++;
+      host.count++;
     }
 
     return () => html`
-      ${count}
+      ${host.count}
       <button @click=${increment}>+</button>
     `;
   });

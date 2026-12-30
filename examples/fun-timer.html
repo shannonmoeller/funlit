@@ -1,33 +1,38 @@
 <script type="module">
-  import { define, attr, val, html } from 'funlit';
+  import { define, attr, prop, html } from 'funlit';
 
   define('fun-timer', (host) => {
-    const duration = attr(host, 'duration', 2, {
-      parse: Number,
-    });
-
-    const time = val(host, 0);
-    const prev = val(host, 0);
+    attr(host, 'duration', 2);
+    prop(host, 'time', 0);
+    prop(host, 'prev', 0);
 
     function play() {
-      prev.value = performance.now();
+      host.prev = performance.now();
       requestAnimationFrame(tick);
     }
 
     function pause() {
-      prev.value = 0;
+      host.prev = 0;
+    }
+
+    function toggle() {
+      if (host.prev) {
+        pause();
+      } else {
+        play();
+      }
     }
 
     function reset() {
-      time.value = duration.value;
+      host.time = host.duration;
     }
 
     function tick(next) {
-      if (prev.value) {
-        const delta = (next - prev.value) / 1000;
+      if (host.prev) {
+        const delta = (next - host.prev) / 1000;
 
-        time.value = Math.max(0, time.value - delta);
-        prev.value = time.value && next;
+        host.time = Math.max(0, host.time - delta);
+        host.prev = host.time && next;
 
         requestAnimationFrame(tick);
       }
@@ -37,8 +42,8 @@
     host.addEventListener('disconnect', pause);
 
     return () => html`
-      ${time.value.toFixed(2)}
-      <button .disabled=${!time.value} @click=${prev.value ? pause : play}>${prev.value ? 'pause' : 'play'}</button>
+      ${host.time.toFixed(2)}
+      <button .disabled=${!host.time} @click=${toggle}>${host.prev ? 'pause' : 'play'}</button>
       <button @click=${reset}>reset</button>
     `;
   });

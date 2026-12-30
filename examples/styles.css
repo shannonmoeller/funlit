@@ -26,6 +26,7 @@
   --font-familyMono: 'Noto Sans Mono', ui-monospace, monospace;
   --font-body: 300 1rem / 1.5 var(--font-familyBody);
   --font-display: 700 2rem / 1 var(--font-familyBody);
+  --font-heading: 700 1.5rem / 1 var(--font-familyBody);
   --font-legal: 300 max(10px, 0.75rem) / 1.5 var(--font-familyBody);
   --font-mono: 300 max(11px, 0.6875rem) / 1.25 var(--font-familyMono);
   --font-weightActive: 500;
@@ -53,6 +54,11 @@ body {
 
 h1 {
   font: var(--font-display);
+  text-wrap: balance;
+}
+
+h2 {
+  font: var(--font-heading);
   text-wrap: balance;
 }
 

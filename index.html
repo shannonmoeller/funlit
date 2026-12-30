@@ -9,12 +9,12 @@
     <!-- prettier-ignore -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪵</text></svg>" />
 
-    <title>funlit</title>
+    <title>FunLit</title>
 
     <script id="importMap" type="importmap">
       {
         "imports": {
-          "funlit": "https://unpkg.com/funlit@0.0.2-alpha.1/funlit.js",
+          "funlit": "https://unpkg.com/funlit@1.0.0/funlit.js",
           "lit-html": "https://unpkg.com/lit-html@3.3.3/lit-html.js",
           "lit-html/": "https://unpkg.com/lit-html@3.3.3/",
           "@lit/reactive-element/": "https://unpkg.com/@lit/reactive-element@2.1.2/"
@@ -59,7 +59,7 @@
           preview.value.srcdoc = `<!doctype html>
             <meta charset="utf8" />
             <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-            <title>funlit example</title>
+            <title>FunLit example</title>
             <script type="importmap">
               ${importMap}
             ${'</'}script>
@@ -125,7 +125,7 @@
             @input=${handlePreInput}
             ${ref(editor)}
           ></pre>
-          <iframe sandbox="allow-scripts" srcdoc="" title="preview" ${ref(preview)}></iframe>
+          <iframe sandbox="allow-same-origin allow-scripts" srcdoc="" title="preview" ${ref(preview)}></iframe>
         `;
       });
     </script>
@@ -171,6 +171,12 @@
         text-wrap: balance;
       }
 
+      .app-shell {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--color-border);
+      }
+
       .app-legal {
         padding-block-start: 0.5rem;
         border-block-start: 1px dashed var(--color-border);
@@ -214,7 +220,7 @@
   <body>
     <div class="app">
       <header class="app-head">
-        <h1>🪵 funlit</h1>
+        <h1>🪵 FunLit</h1>
 
         <nav class="app-nav">
           <a href="https://github.com/shannonmoeller/funlit">Github</a>
@@ -226,19 +232,31 @@
         <!-- prettier-ignore -->
         <p class="app-hero">
           Function <a href="https://lit.dev/docs/libraries/standalone-templates/">Lit</a>
-          elements with reactive attributes, properties, and state. Light&nbsp;DOM
+          elements with reactive attributes and properties. Light&nbsp;DOM
           by default for all your progressive&#8209;enhancement needs.
         </p>
         <fun-example src="./examples/fun-stepper.html"></fun-example>
-        <fun-example src="./examples/fun-stepper2.html"></fun-example>
         <fun-example src="./examples/fun-timer.html"></fun-example>
         <fun-example src="./examples/fun-shadow.html"></fun-example>
+        <h2>Install</h2>
+        <p>Bundlers:</p>
+        <pre class="app-shell"><code>npm install funlit lit-html</code></pre>
+        <p>Browsers:</p>
+        <pre class="app-shell"><code>&lt;script type="importmap"&gt;
+  {
+    "imports": {
+      "funlit": "https://unpkg.com/funlit",
+      "lit-html": "https://unpkg.com/lit-html",
+      "lit-html/": "https://unpkg.com/lit-html/"
+    }
+  }
+&lt;/script&lt;</code></pre>
       </main>
 
       <footer class="app-foot">
         <!-- prettier-ignore -->
         <p class="app-legal">
-          Copyright © 2024 <a href="https://shannonmoeller.com">Shannon Moeller</a>.
+          Copyright © 2027 <a href="https://shannonmoeller.com">Shannon Moeller</a>.
           Licensed under <a href="https://github.com/shannonmoeller/funlit/blob/main/LICENSE.md">MIT</a>.
         </p>
       </footer>

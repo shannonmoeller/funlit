@@ -2,20 +2,18 @@
   import { define, attr, html } from 'funlit';
 
   define('fun-stepper', (host) => {
-    const count = attr(host, 'count', 0, {
-      parse: Number,
-    });
+    attr(host, 'count', 0);
 
     function decrement() {
-      count.value--;
+      host.count--;
     }
 
     function increment() {
-      count.value++;
+      host.count++;
     }
 
     return () => html`
-      ${count}
+      ${host.count}
       <button @click=${decrement}>-</button>
       <button @click=${increment}>+</button>
     `;
