@@ -137,7 +137,7 @@ export class FunlitFormElement extends FunlitElement {
  * @param {Init} init
  * @returns {{ new(): FunlitElement }}
  */
-export function defineElement(tagName, init, options = {}) {
+export function defineElement(tagName, init) {
   class CustomFunlitElement extends FunlitElement {
     constructor() {
       super(/** @type {Init} */ (init));
@@ -158,7 +158,7 @@ export function defineElement(tagName, init, options = {}) {
  * @param {Init} init
  * @returns {{ new(): FunlitFormElement }}
  */
-export function defineFormElement(tagName, init, options = {}) {
+export function defineFormElement(tagName, init) {
   class CustomFunlitFormElement extends FunlitFormElement {
     constructor() {
       super(/** @type {Init} */ (init));
